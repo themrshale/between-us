@@ -1,0 +1,16 @@
+{
+  "name": "Between Us",
+  "short_name": "Between Us",
+  "description": "One question a day, at three depths. A small thing between a parent and a kid.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#161A34",
+  "theme_color": "#161A34",
+  "icons": [
+    { "src": "icon.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

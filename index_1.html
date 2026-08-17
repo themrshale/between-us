@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Between Us</title>
+<meta name="theme-color" content="#161A34">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Between Us">
+<meta name="description" content="One question a day, at three depths. A small thing between a parent and a kid.">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+
+<!-- =====================================================================
+     ADD YOUR OWN QUESTIONS HERE
+
+     Copy one block, paste it at the bottom of the list, change the words.
+     Keep the commas and the curly braces exactly where they are.
+
+     core   = the plain idea of the question (shown small, at the top)
+     little = ages 3 to 5
+     middle = ages 6 to 9
+     older  = ages 10 and up
+
+     One question shows per day and it rotates through the whole list.
+     Adding questions is safe. It just makes the loop longer.
+     ===================================================================== -->
+<script>
+const QUESTIONS = [
+
+  { core: "Laughing",
+    little: "What was the silliest thing that happened today?",
+    middle: "What made you laugh today, and who was there?",
+    older:  "When is the last time you laughed so hard it was hard to stop?" },
+
+  { core: "Noticing",
+    little: "Did you see anything today that was very tiny?",
+    middle: "What did you notice today that nobody else probably noticed?",
+    older:  "What is something you see every day that most people walk right past?" },
+
+  { core: "Kindness",
+    little: "Was anybody nice to you today? What did they do?",
+    middle: "Who was kind to you this week, and how did it feel?",
+    older:  "What is the kindest thing someone has done for you that they probably forgot about?" },
+
+  { core: "A free day",
+    little: "If today had no rules at all, what would you do first?",
+    middle: "If tomorrow was completely yours, how would you spend it?",
+    older:  "If you had one day with no obligations and no phone, what would you actually do?" },
+
+  { core: "Hard things",
+    little: "What was tricky for you today?",
+    middle: "What is something hard you did anyway?",
+    older:  "What is something you are doing right now that is harder than it looks from the outside?" },
+
+  { core: "Smells",
+    little: "What is your favorite smell in the whole world?",
+    middle: "Is there a smell that reminds you of a place or a person?",
+    older:  "What smell takes you straight back to being small?" },
+
+  { core: "Before sleep",
+    little: "What do you think about in your bed at night?",
+    middle: "What is usually on your mind right before you fall asleep?",
+    older:  "What runs through your head at night that you do not usually say out loud?" },
+
+  { core: "Rules",
+    little: "If you were in charge, what rule would you get rid of?",
+    middle: "What is one rule in our house you would change, and why?",
+    older:  "What is a rule you follow that you are not sure you actually agree with?" },
+
+  { core: "Missing someone",
+    little: "Who do you wish you could see today?",
+    middle: "Who do you miss right now?",
+    older:  "Who do you think about more than you tell anyone?" },
+
+  { core: "Pride",
+    little: "What did you do today that made you feel big?",
+    middle: "What are you proud of that nobody praised you for?",
+    older:  "What is something you are quietly proud of that has nothing to do with grades or winning?" },
+
+  { core: "Worry",
+    little: "Is anything scary right now?",
+    middle: "What is something you have been worried about lately?",
+    older:  "What are you carrying around that you have not put down yet?" },
+
+  { core: "Somewhere else",
+    little: "Where would you go if you had a magic door?",
+    middle: "What is one place you really want to see someday?",
+    older:  "If you could live somewhere completely different for a year, where would it be?" },
+
+  { core: "Changing your mind",
+    little: "Did you ever not like a food and then like it?",
+    middle: "What is something you used to believe that you do not believe anymore?",
+    older:  "What is something you have changed your mind about recently?" },
+
+  { core: "Sound",
+    little: "What is your favorite sound?",
+    middle: "What sound makes you feel calm, and what sound drives you crazy?",
+    older:  "What sound would you record and keep forever if you could only keep one?" },
+
+  { core: "This age",
+    little: "What is the best part about being your age?",
+    middle: "What do you want to remember about being your age right now?",
+    older:  "What would you want to tell yourself three years ago?" },
+
+  { core: "Getting better",
+    little: "What can you do now that you could not do when you were little?",
+    middle: "What are you better at now than you were last year?",
+    older:  "What have you gotten better at without really trying to?" },
+
+  { core: "Inventing",
+    little: "If you could make anything with a magic machine, what would it be?",
+    middle: "What is something that should exist but does not?",
+    older:  "What problem would you fix if money and skill were not in the way?" },
+
+  { core: "Bravery",
+    little: "When were you brave?",
+    middle: "Tell me about a time you were scared and did it anyway.",
+    older:  "When have you done something brave that nobody noticed?" },
+
+  { core: "Friendship",
+    little: "What makes somebody a good friend?",
+    middle: "What do you look for in a friend now?",
+    older:  "Has what you want in a friend changed as you have gotten older?" },
+
+  { core: "Food memory",
+    little: "What food makes you happiest?",
+    middle: "What meal do you remember best, and where were you?",
+    older:  "What food will always mean home to you, no matter where you end up?" },
+
+  { core: "Wondering",
+    little: "What is something you really want to know about?",
+    middle: "What is a question you have that nobody has answered yet?",
+    older:  "What do you wonder about that you have never bothered to look up?" },
+
+  { core: "Left out",
+    little: "Did you ever feel lonely at school?",
+    middle: "When was a time you felt left out?",
+    older:  "When was the last time you felt like you did not belong somewhere?" },
+
+  { core: "Keeping one thing",
+    little: "If you could only keep one toy, which one?",
+    middle: "If you could keep only one thing you own, what would it be?",
+    older:  "What object do you own that would be hardest to replace, and it is not about the money?" },
+
+  { core: "This family",
+    little: "What is your favorite thing we do together?",
+    middle: "What do you like about our family?",
+    older:  "What is something about this family you hope you take with you?" },
+
+  { core: "Being wrong",
+    little: "Did you ever think something was true and it was not?",
+    middle: "Tell me about a time you were wrong about something.",
+    older:  "When were you wrong about a person?" },
+
+  { core: "Anger",
+    little: "Where does mad feel in your body?",
+    middle: "What do you do when you get really mad?",
+    older:  "How do you know when you are angry versus when you are actually hurt?" },
+
+  { core: "Stories told to you",
+    little: "What story do you like hearing over and over?",
+    middle: "What is a story about our family that you remember?",
+    older:  "What family story do you want to make sure you remember correctly?" },
+
+  { core: "Trying something",
+    little: "What is something you want to try?",
+    middle: "What is something new you would try if you knew you would not be bad at it?",
+    older:  "What have you been curious about but have not started because of how it might look?" },
+
+  { core: "Fairness",
+    little: "What is something that is not fair?",
+    middle: "What feels unfair to you right now?",
+    older:  "What is something unfair in the world that you actually think about?" },
+
+  { core: "Being known",
+    little: "What do you want people to know about you?",
+    middle: "How would you want a friend to describe you?",
+    older:  "What do you hope people say about you when you are not in the room?" }
+
+];
+</script>
+
+<style>
+:root{
+  --dusk:#161A34;
+  --dusk-deep:#0F1226;
+  --lamp:#F2C57C;
+  --lamp-dim:#9A8256;
+  --paper:#F6F0E4;
+  --paper-edge:#E4DAC6;
+  --ink:#26223A;
+  --ink-soft:#6A6280;
+  --haze:#8E93B8;
+}
+
+*{box-sizing:border-box;margin:0;padding:0;}
+
+html,body{height:100%;}
+
+body{
+  background:
+    radial-gradient(120% 80% at 50% -10%, #2A2F55 0%, transparent 60%),
+    var(--dusk);
+  color:var(--paper);
+  font-family:'Karla',system-ui,sans-serif;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:28px 20px calc(28px + env(safe-area-inset-bottom));
+  min-height:100dvh;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ---------- the date, the top eyebrow ---------- */
+.mark{
+  font-family:'Fraunces','Georgia',serif;
+  font-weight:600;
+  font-style:italic;
+  font-size:1.02rem;
+  letter-spacing:.01em;
+  color:var(--lamp);
+  opacity:.82;
+  text-align:center;
+  margin-bottom:8px;
+}
+
+.date{
+  font-size:.72rem;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--haze);
+  text-align:center;
+  margin-bottom:24px;
+  font-weight:500;
+}
+
+/* ---------- the deck ---------- */
+.deck{
+  position:relative;
+  width:100%;
+  max-width:430px;
+}
+
+/* faint edges of the days behind today */
+.deck::before,
+.deck::after{
+  content:"";
+  position:absolute;
+  left:14px; right:14px;
+  height:40px;
+  border-radius:16px;
+  background:var(--paper);
+  z-index:0;
+}
+.deck::before{top:-9px;  opacity:.16;}
+.deck::after {top:-17px; left:26px; right:26px; opacity:.08;}
+
+.card{
+  position:relative;
+  z-index:1;
+  background:linear-gradient(178deg,var(--paper) 0%,var(--paper-edge) 140%);
+  color:var(--ink);
+  border-radius:18px;
+  padding:34px 30px 30px;
+  box-shadow:0 26px 50px -18px rgba(0,0,0,.65), 0 2px 0 rgba(255,255,255,.25) inset;
+  animation:settle .85s cubic-bezier(.16,.84,.34,1) both;
+}
+
+@keyframes settle{
+  from{opacity:0;transform:translateY(26px) rotateX(9deg) scale(.97);}
+  to  {opacity:1;transform:none;}
+}
+
+.core{
+  font-family:'Karla',sans-serif;
+  font-size:.7rem;
+  font-weight:700;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--lamp-dim);
+  margin-bottom:18px;
+}
+
+.question{
+  font-family:'Fraunces','Georgia',serif;
+  font-optical-sizing:auto;
+  font-weight:400;
+  font-size:clamp(1.6rem,6.4vw,2.15rem);
+  line-height:1.24;
+  letter-spacing:-.01em;
+  min-height:4.2em;
+  transition:opacity .28s ease, transform .28s ease;
+}
+.question.fading{opacity:0;transform:translateY(6px);}
+
+.rule{
+  height:1px;
+  background:linear-gradient(90deg,transparent,rgba(38,34,58,.22),transparent);
+  margin:26px 0 18px;
+}
+
+/* ---------- who is answering ---------- */
+.ages{
+  display:flex;
+  gap:6px;
+}
+
+.age{
+  flex:1;
+  background:transparent;
+  border:1px solid rgba(38,34,58,.18);
+  border-radius:11px;
+  padding:11px 4px 9px;
+  font-family:'Karla',sans-serif;
+  color:var(--ink-soft);
+  cursor:pointer;
+  transition:background .2s ease,color .2s ease,border-color .2s ease;
+  line-height:1.15;
+}
+.age strong{display:block;font-size:.9rem;font-weight:700;}
+.age span{display:block;font-size:.66rem;letter-spacing:.05em;opacity:.75;margin-top:3px;}
+
+.age:hover{border-color:rgba(38,34,58,.4);}
+.age[aria-pressed="true"]{
+  background:var(--ink);
+  border-color:var(--ink);
+  color:var(--paper);
+}
+.age:focus-visible{outline:2px solid var(--lamp);outline-offset:2px;}
+
+/* ---------- stepping back through the stack ---------- */
+.back{
+  margin-top:24px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:18px;
+  min-height:22px;
+}
+.step{
+  background:none;
+  border:none;
+  color:var(--haze);
+  font-family:'Karla',sans-serif;
+  font-size:.78rem;
+  letter-spacing:.07em;
+  cursor:pointer;
+  padding:6px 10px;
+  border-radius:8px;
+  transition:color .2s ease;
+}
+.step:hover{color:var(--lamp);}
+.step:focus-visible{outline:2px solid var(--lamp);outline-offset:2px;}
+.step[hidden]{visibility:hidden;display:inline-block;}
+
+@media (prefers-reduced-motion:reduce){
+  .card{animation:none;}
+  .question{transition:none;}
+}
+</style>
+</head>
+<body>
+
+<p class="mark">Between&nbsp;Us</p>
+<p class="date" id="date"></p>
+
+<div class="deck">
+  <main class="card">
+    <p class="core" id="core"></p>
+    <p class="question" id="question"></p>
+
+    <div class="rule"></div>
+
+    <div class="ages" role="group" aria-label="Who is answering">
+      <button class="age" data-age="little"><strong>Little</strong><span>3 to 5</span></button>
+      <button class="age" data-age="middle"><strong>Middle</strong><span>6 to 9</span></button>
+      <button class="age" data-age="older"><strong>Older</strong><span>10 and up</span></button>
+    </div>
+  </main>
+</div>
+
+<div class="back">
+  <button class="step" id="prev">← a day back</button>
+  <button class="step" id="next" hidden>today →</button>
+</div>
+
+<script>
+(function(){
+  const qEl    = document.getElementById('question');
+  const coreEl = document.getElementById('core');
+  const dateEl = document.getElementById('date');
+  const prevBtn= document.getElementById('prev');
+  const nextBtn= document.getElementById('next');
+  const ageBtns= [...document.querySelectorAll('.age')];
+
+  let age = 'middle';   // where the app opens
+  let offset = 0;       // 0 is today, 1 is yesterday, and so on
+
+  // Which question belongs to a given day.
+  // Counts whole days since Jan 1 1970 so every phone in the house
+  // lands on the same question on the same evening.
+  function questionFor(daysAgo){
+    const d = new Date();
+    d.setDate(d.getDate() - daysAgo);
+    const dayNumber = Math.floor(
+      Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 86400000
+    );
+    const i = ((dayNumber % QUESTIONS.length) + QUESTIONS.length) % QUESTIONS.length;
+    return QUESTIONS[i];
+  }
+
+  function labelFor(daysAgo){
+    if (daysAgo === 0) return 'Today';
+    if (daysAgo === 1) return 'Yesterday';
+    const d = new Date();
+    d.setDate(d.getDate() - daysAgo);
+    return d.toLocaleDateString(undefined,{weekday:'long', month:'long', day:'numeric'});
+  }
+
+  function render(animate){
+    const q = questionFor(offset);
+    const paint = () => {
+      qEl.textContent    = q[age];
+      coreEl.textContent = q.core;
+      dateEl.textContent = labelFor(offset);
+      qEl.classList.remove('fading');
+    };
+    if (animate && !matchMedia('(prefers-reduced-motion:reduce)').matches){
+      qEl.classList.add('fading');
+      setTimeout(paint, 220);
+    } else {
+      paint();
+    }
+    ageBtns.forEach(b => b.setAttribute('aria-pressed', b.dataset.age === age));
+    nextBtn.hidden = offset === 0;
+    prevBtn.hidden = offset >= QUESTIONS.length - 1;
+  }
+
+  ageBtns.forEach(b => b.addEventListener('click', () => {
+    age = b.dataset.age;
+    render(true);
+  }));
+
+  prevBtn.addEventListener('click', () => { offset++; render(true); });
+  nextBtn.addEventListener('click', () => { offset = 0; render(true); });
+
+  render(false);
+
+  // Saves a copy on the phone so the app opens with no signal.
+  if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(()=>{}));
+  }
+})();
+</script>
+</body>
+</html>
